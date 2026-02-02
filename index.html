@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Account Software</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:"Segoe UI", sans-serif;
+}
+
+body{
+    margin:0;
+    padding:30px 12px;
+    background: radial-gradient(circle at top, #1b3a4b, #0b1d26);
+    color:#eaf6f6;
+}
+
+.container{
+    max-width:720px;
+    margin:auto;
+    background: linear-gradient(180deg,#102a43,#071a2b);
+    border-radius:16px;
+    padding:28px;
+    box-shadow:0 25px 50px rgba(0,0,0,.45);
+}
+
+h2{
+    color:#4fd1c5;
+    margin-bottom:22px;
+    font-weight:600;
+}
+
+h3{
+    color:#90dbf4;
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+.section{
+    padding:16px;
+    border-radius:12px;
+    background:rgba(255,255,255,.04);
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    font-size:13px;
+    margin-bottom:6px;
+    color:#cde8e8;
+}
+
+input{
+    width:100%;
+    padding:9px 12px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,.18);
+    background:#ffffff;
+    color:#000;
+    font-size:14px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    gap:14px;
+}
+
+.inline{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+button{
+    padding:8px 18px;
+    border:none;
+    border-radius:20px;
+    background:linear-gradient(135deg,#4fd1c5,#38b2ac);
+    color:#043b3b;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+button:hover{
+    filter:brightness(1.1);
+}
+
+#res{
+    margin-top:14px;
+    padding:12px;
+    background:rgba(79,209,197,.15);
+    border-left:4px solid #4fd1c5;
+    border-radius:8px;
+    font-size:14px;
+    color:#e6fffa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Bank Account Software</h2>
+
+<!-- Create Account -->
+<div class="section">
+<h3>Create Account</h3>
+
+<div class="grid">
+    <div>
+        <label>Name</label>
+        <input id="name" type="text">
+    </div>
+
+    <div>
+        <label>Date of Birth</label>
+        <input id="dob" type="date">
+    </div>
+
+    <div>
+        <label>Mobile Number</label>
+        <input id="mobile" type="number">
+    </div>
+
+    <div>
+        <label>Initial Amount</label>
+        <input id="iamount" type="number">
+    </div>
+</div>
+
+<br>
+<button onclick="createAccount()">Create Account</button>
+</div>
+
+<!-- Deposit -->
+<div class="section">
+<h3>Deposit Amount</h3>
+<div class="inline">
+    <input id="deposite" type="number" placeholder="Enter amount">
+    <button onclick="depositMoney()">Deposit</button>
+</div>
+</div>
+
+<!-- Withdraw -->
+<div class="section">
+<h3>Withdraw Amount</h3>
+<div class="inline">
+    <input id="WithDraw" type="number" placeholder="Enter amount">
+    <button onclick="withdrawMoney()">Withdraw</button>
+</div>
+</div>
+
+<!-- Check Balance -->
+<div class="section" style="text-align:center;">
+<button onclick="checkBalance()">Check Balance</button>
+</div>
+
+<p id="res"></p>
+
+</div>
+
+<script>
+class BankAccount{
+  #balance
+  constructor(owner, initialamount){
+    this.owner = owner
+    this.#balance = initialamount
+    this.accountNo = Math.floor(Math.random()*100000000)
+  }
+
+  getBalance(){
+    return `Account Holder: <b>${this.owner}</b><br>
+            Account No: <b>${this.accountNo}</b><br>
+            Balance: <b>₹${this.#balance}</b>`
+  }
+
+  deposite(amount){
+    if(amount > 0){
+      this.#balance += amount
+      return `₹${amount} deposited successfully`
+    }
+    return "Enter valid deposit amount"
+  }
+
+  withdrow(amount){
+    if(amount > 0 && amount <= this.#balance){
+      this.#balance -= amount
+      return `₹${amount} withdrawn successfully`
+    }
+    return "Insufficient balance"
+  }
+}
+
+let account = null
+
+function createAccount(){
+  const name = document.getElementById("name").value
+  const dob = document.getElementById("dob").value
+  const initialamount = Number(document.getElementById("iamount").value)
+
+  if(name==="" || dob==="" || initialamount<=0){
+    document.getElementById("res").innerHTML =
+      "Please fill all details correctly"
+    return
+  }
+
+  account = new BankAccount(name, initialamount)
+  document.getElementById("res").innerHTML =
+    `Account created for <b>${name}</b> with ₹${initialamount}`
+}
+
+function depositMoney(){
+  if(!account){ alert("Create account first"); return }
+  document.getElementById("res").innerHTML =
+    account.deposite(Number(document.getElementById("deposite").value))
+}
+
+function withdrawMoney(){
+  if(!account){ alert("Create account first"); return }
+  document.getElementById("res").innerHTML =
+    account.withdrow(Number(document.getElementById("WithDraw").value))
+}
+
+function checkBalance(){
+  if(!account){ alert("Create account first"); return }
+  document.getElementById("res").innerHTML = account.getBalance()
+}
+</script>
+
+</body>
+</html>
+
